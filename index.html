@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="آزمون تعاملی شیمی شامل ۳۵ سؤال تمرینی، تصحیح پاسخ، پاسخ‌نامه و نتیجه آزمون.">
+<meta name="theme-color" content="#0b1020">
+<title>نمونه سؤالات شیمی | آزمون و تمرین</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c31;--panel2:#1a2741;--text:#eef3ff;--muted:#aab8d2;--gold:#e7bd63;--line:#2c3b59;--green:#57d6a0;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#1b2b48 0,#0b1020 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{padding:42px 18px 28px;text-align:center;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;color:#1b2232;background:var(--gold);padding:3px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{margin:12px 0 4px;font-size:clamp(24px,5vw,38px)}header p{color:var(--muted);margin:0}
+.wrap{max-width:980px;margin:24px auto;padding:0 15px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;font:inherit}
+button.primary{background:var(--gold);color:#171b26;border-color:var(--gold);font-weight:bold}
+button:hover{filter:brightness(1.12)}
+.stats{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:10px;margin-bottom:12px}
+.tab{white-space:nowrap}.tab.active{background:var(--gold);color:#171b26;border-color:var(--gold);font-weight:bold}
+.section-title{margin:25px 0 12px;color:var(--gold);font-size:21px}
+.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #0002}
+.qhead{display:flex;gap:10px;align-items:flex-start}.num{flex:0 0 30px;height:30px;border-radius:9px;background:#283957;color:var(--gold);display:grid;place-items:center;font-weight:bold}
+.qtext{font-weight:bold}.type{font-size:11px;color:var(--muted);margin-right:auto;white-space:nowrap}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:13px 0}
+.option{display:flex;align-items:center;gap:8px;background:#1a2740;border:1px solid #2b3b59;padding:8px 10px;border-radius:10px;cursor:pointer}
+.option input{accent-color:var(--gold)}
+textarea,.short{width:100%;background:#0d1526;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.answer{display:none;margin-top:12px;padding:11px 13px;border-radius:10px;background:#102b2a;border-right:3px solid var(--green);color:#d8fff0}
+.answer.show{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.result{font-size:18px;color:var(--gold);font-weight:bold}
+.check-btn{background:var(--gold);color:#171b26;border-color:var(--gold);font-weight:bold}
+.feedback{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:bold}
+.feedback.show{display:block}.feedback.good{background:#103329;color:#9af0c8;border:1px solid #287b5c}
+.feedback.bad{background:#3a2028;color:#ffb1b1;border:1px solid #88414c}
+.feedback.manual{background:#292b3d;color:#e5d7a5;border:1px solid #655b3c;font-weight:normal}
+.option:has(input:checked){border-color:var(--gold);background:#26334c}
+.question.correct{border-color:#328a68}.question.incorrect{border-color:#a34c58}
+.progress{height:8px;background:#26344c;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:520px){.qhead{flex-wrap:wrap}.type{margin-right:40px}.toolbar{align-items:stretch}.toolbar>.actions{width:100%}.toolbar button{flex:1}}
+footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:13px}
+.hidden{display:none!important}
+@media print{body{background:white;color:#111}.card{break-inside:avoid;background:white;color:#111;border:1px solid #aaa;box-shadow:none}.answer{display:none!important}header{color:#111}.badge{border:1px solid #888}button,.tabs,.toolbar{display:none!important}.qtext,.section-title{color:#111}}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">مجموعه تمرینی بر اساس جزوه ارسالی</span>
+<h1>نمونه سؤالات شیمی</h1>
+<p>آرایش الکترونی، روندهای تناوبی، استوکیومتری و شیمی آلی</p>
+</header>
+<main class="wrap">
+<div class="toolbar">
+<div class="stats">۳۵ سؤال تمرینی • ثبت و بررسی پاسخ‌ها به‌صورت جداگانه</div>
+<div class="actions">
+<button class="primary" onclick="gradeQuiz()">نمایش نتیجه آزمون</button>
+<button onclick="resetQuiz()">شروع دوباره</button>
+<button onclick="toggleAll()">نمایش / مخفی‌کردن پاسخ‌ها</button>
+<button onclick="window.print()">چاپ برگه سؤالات</button>
+</div>
+</div>
+<div id="score" class="card hidden"></div>
+<nav class="tabs">
+<button class="tab active" onclick="filterSection('all',this)">همه سؤالات</button>
+<button class="tab" onclick="filterSection('electron',this)">آرایش و روندها</button>
+<button class="tab" onclick="filterSection('stoich',this)">استوکیومتری</button>
+<button class="tab" onclick="filterSection('organic',this)">شیمی آلی</button>
+</nav>
+
+<h2 class="section-title">بخش اول: آرایش الکترونی و روندهای تناوبی</h2>
+<div class="card question" data-section="electron" data-answer="گزینهٔ ب؛ آرایش فشردهٔ منیزیم برابر [Ne] 3s² است.">
+<div class="qhead"><span class="num">۱</span><div class="qtext">آرایش الکترونی فشردهٔ اتم منیزیم (Mg) با عدد اتمی ۱۲ کدام است؟</div><span class="type">چهارگزینه‌ای</span></div>
+<div class="options">
+<label class="option"><input type="radio" name="q1" value="a"> [He] 2s²</label>
+<label class="option"><input type="radio" name="q1" value="b"> [Ne] 3s²</label>
+<label class="option"><input type="radio" name="q1" value="c"> [Ar] 4s²</label>
+<label class="option"><input type="radio" name="q1" value="d"> [Ne] 3s¹</label>
+</div><div class="answer">پاسخ: گزینهٔ ب. منیزیم ۱۲ الکترون دارد؛ پس بعد از آرایش نئون، دو الکترون در زیرلایهٔ 3s قرار می‌گیرند.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="Fe³⁺: [Ar] 3d⁵">
+<div class="qhead"><span class="num">۲</span><div class="qtext">آرایش الکترونی فشردهٔ یون Fe³⁺ را بنویسید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="پاسخ خود را اینجا بنویسید..."></textarea><div class="answer">پاسخ: <b>[Ar] 3d⁵</b>. ابتدا دو الکترون 4s و سپس یک الکترون 3d از آهن جدا می‌شود.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="گزینهٔ الف؛ در یک دوره از چپ به راست معمولاً شعاع اتمی کاهش می‌یابد.">
+<div class="qhead"><span class="num">۳</span><div class="qtext">در یک دوره از جدول تناوبی، با حرکت از چپ به راست شعاع اتمی معمولاً چه تغییری می‌کند؟</div><span class="type">چهارگزینه‌ای</span></div>
+<div class="options">
+<label class="option"><input type="radio" name="q3" value="a"> کاهش می‌یابد</label>
+<label class="option"><input type="radio" name="q3" value="b"> افزایش می‌یابد</label>
+<label class="option"><input type="radio" name="q3" value="c"> ثابت می‌ماند</label>
+<label class="option"><input type="radio" name="q3" value="d"> ابتدا صفر می‌شود</label>
+</div><div class="answer">پاسخ: گزینهٔ الف. در یک دوره، بار مؤثر هسته افزایش می‌یابد و الکترون‌ها را قوی‌تر جذب می‌کند.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="در یک گروه از بالا به پایین، شعاع اتمی افزایش می‌یابد؛ زیرا تعداد لایه‌های الکترونی بیشتر می‌شود.">
+<div class="qhead"><span class="num">۴</span><div class="qtext">روند تغییر شعاع اتمی را در یک گروه از بالا به پایین توضیح دهید.</div><span class="type">تشریحی</span></div>
+<textarea placeholder="پاسخ خود را بنویسید..."></textarea><div class="answer">پاسخ: شعاع اتمی افزایش می‌یابد؛ چون با پایین رفتن در گروه، تعداد لایه‌های الکترونی بیشتر می‌شود.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="گزینهٔ ج؛ شعاع کاتیون از اتم خنثی کوچک‌تر است.">
+<div class="qhead"><span class="num">۵</span><div class="qtext">کدام عبارت دربارهٔ شعاع یون‌ها درست است؟</div><span class="type">چهارگزینه‌ای</span></div>
+<div class="options">
+<label class="option"><input type="radio" name="q5" value="a"> شعاع کاتیون از اتم خنثی بزرگ‌تر است</label>
+<label class="option"><input type="radio" name="q5" value="b"> شعاع آنیون از اتم خنثی کوچک‌تر است</label>
+<label class="option"><input type="radio" name="q5" value="c"> شعاع کاتیون معمولاً از اتم خنثی کوچک‌تر است</label>
+<label class="option"><input type="radio" name="q5" value="d"> بار یون هیچ اثری بر شعاع ندارد</label>
+</div><div class="answer">پاسخ: گزینهٔ ج. با از دست دادن الکترون، دافعهٔ الکترونی کمتر می‌شود و گاهی یک لایه نیز حذف می‌شود.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="ترتیب از بیشترین به کمترین شعاع: K > Na > Li">
+<div class="qhead"><span class="num">۶</span><div class="qtext">عنصرهای Li ،Na و K را از نظر شعاع اتمی از بزرگ به کوچک مرتب کنید.</div><span class="type">ترتیبی</span></div>
+<textarea placeholder="ترتیب را بنویسید..."></textarea><div class="answer">پاسخ: <b>K &gt; Na &gt; Li</b>. هر سه در یک گروه‌اند و شعاع از بالا به پایین افزایش می‌یابد.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="آرایش اکسیژن: 1s² 2s² 2p⁴">
+<div class="qhead"><span class="num">۷</span><div class="qtext">آرایش الکترونی کامل اتم اکسیژن با عدد اتمی ۸ را بنویسید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="آرایش الکترونی..."></textarea><div class="answer">پاسخ: <b>1s² 2s² 2p⁴</b></div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="انرژی نخستین یونش معمولاً در یک دوره از چپ به راست افزایش و در یک گروه از بالا به پایین کاهش می‌یابد.">
+<div class="qhead"><span class="num">۸</span><div class="qtext">روند کلی تغییر انرژی نخستین یونش را در یک دوره و در یک گروه بیان کنید.</div><span class="type">تشریحی</span></div>
+<textarea placeholder="پاسخ خود را بنویسید..."></textarea><div class="answer">پاسخ: در یک دوره معمولاً افزایش می‌یابد و در یک گروه از بالا به پایین معمولاً کاهش می‌یابد.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="در پیوند کووالانسی، اتم‌ها یک یا چند جفت الکترون را به اشتراک می‌گذارند.">
+<div class="qhead"><span class="num">۹</span><div class="qtext">پیوند کووالانسی را تعریف کنید و مشخص کنید در مولکول H₂ چند جفت الکترون به اشتراک گذاشته می‌شود.</div><span class="type">تشریحی</span></div>
+<textarea placeholder="پاسخ خود را بنویسید..."></textarea><div class="answer">پاسخ: پیوند کووالانسی از اشتراک‌گذاری یک یا چند جفت الکترون بین اتم‌ها تشکیل می‌شود. در H₂ یک جفت الکترون مشترک است.</div>
+</div>
+
+<div class="card question" data-section="electron" data-answer="شعاع پیوندی نصف فاصلهٔ بین هسته‌های دو اتم یکسانِ پیوندخورده است.">
+<div class="qhead"><span class="num">۱۰</span><div class="qtext">شعاع پیوندی را تعریف کنید.</div><span class="type">تعریفی</span></div>
+<textarea placeholder="تعریف..."></textarea><div class="answer">پاسخ: نصف فاصلهٔ بین هسته‌های دو اتم یکسانی است که با پیوند به هم متصل‌اند.</div>
+</div>
+
+<h2 class="section-title">بخش دوم: استوکیومتری و محاسبات شیمیایی</h2>
+<div class="card question" data-section="stoich" data-answer="گزینهٔ ب؛ جرم مولی H₂O برابر ۱۸ گرم بر مول است.">
+<div class="qhead"><span class="num">۱۱</span><div class="qtext">جرم مولی آب (H₂O) چقدر است؟ (H=1 و O=16)</div><span class="type">چهارگزینه‌ای</span></div>
+<div class="options">
+<label class="option"><input type="radio" name="q11" value="a"> ۱۶ g/mol</label>
+<label class="option"><input type="radio" name="q11" value="b"> ۱۸ g/mol</label>
+<label class="option"><input type="radio" name="q11" value="c"> ۲۰ g/mol</label>
+<label class="option"><input type="radio" name="q11" value="d"> ۳۲ g/mol</label>
+</div><div class="answer">پاسخ: گزینهٔ ب. ۲×۱ + ۱۶ = ۱۸ گرم بر مول.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="n = m/M = 36/18 = 2 mol">
+<div class="qhead"><span class="num">۱۲</span><div class="qtext">در ۳۶ گرم آب چند مول آب وجود دارد؟ (جرم مولی آب = ۱۸ g/mol)</div><span class="type">محاسباتی</span></div>
+<textarea placeholder="راه‌حل و پاسخ..."></textarea><div class="answer">حل: n = m ÷ M = ۳۶ ÷ ۱۸ = <b>۲ مول</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="درصد جرمی = (جرم حل‌شونده ÷ جرم محلول) × ۱۰۰ = ۲۰٪">
+<div class="qhead"><span class="num">۱۳</span><div class="qtext">۲۰ گرم نمک را در ۸۰ گرم آب حل می‌کنیم. درصد جرمی نمک در محلول را حساب کنید.</div><span class="type">محاسباتی</span></div>
+<textarea placeholder="راه‌حل..."></textarea><div class="answer">جرم محلول = ۲۰ + ۸۰ = ۱۰۰ گرم. درصد جرمی = (۲۰ ÷ ۱۰۰) × ۱۰۰ = <b>۲۰٪</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="معادلهٔ موازنه‌شده: CH₄ + 2O₂ → CO₂ + 2H₂O">
+<div class="qhead"><span class="num">۱۴</span><div class="qtext">معادلهٔ سوختن کامل متان را موازنه کنید: CH₄ + O₂ → CO₂ + H₂O</div><span class="type">موازنه</span></div>
+<textarea placeholder="معادلهٔ موازنه‌شده..."></textarea><div class="answer">پاسخ: <b>CH₄ + 2O₂ → CO₂ + 2H₂O</b></div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="از ۱ مول CH₄، دو مول H₂O تولید می‌شود؛ پس از ۳ مول CH₄، شش مول H₂O تولید می‌شود.">
+<div class="qhead"><span class="num">۱۵</span><div class="qtext">طبق معادلهٔ موازنه‌شدهٔ سوختن متان، از سوختن ۳ مول CH₄ چند مول آب تولید می‌شود؟</div><span class="type">استوکیومتری</span></div>
+<textarea placeholder="راه‌حل..."></textarea><div class="answer">نسبت مولی CH₄ به H₂O برابر ۱ به ۲ است؛ بنابراین ۳ × ۲ = <b>۶ مول آب</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="جرم مولی CO₂ برابر ۴۴ g/mol است؛ ۲۲ گرم برابر ۰٫۵ مول است.">
+<div class="qhead"><span class="num">۱۶</span><div class="qtext">۲۲ گرم کربن‌دی‌اکسید چند مول است؟ (C=12 و O=16)</div><span class="type">محاسباتی</span></div>
+<textarea placeholder="راه‌حل..."></textarea><div class="answer">جرم مولی CO₂ = ۱۲ + ۲×۱۶ = ۴۴. تعداد مول = ۲۲ ÷ ۴۴ = <b>۰٫۵ مول</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="بازده درصدی = (مقدار عملی ÷ مقدار نظری) × ۱۰۰ = (۴۰/۵۰)×۱۰۰ = ۸۰٪">
+<div class="qhead"><span class="num">۱۷</span><div class="qtext">اگر مقدار نظری محصول ۵۰ گرم و مقدار عملی آن ۴۰ گرم باشد، درصد بازده را محاسبه کنید.</div><span class="type">محاسباتی</span></div>
+<textarea placeholder="فرمول و محاسبه..."></textarea><div class="answer">بازده درصدی = (مقدار عملی ÷ مقدار نظری) × ۱۰۰ = (۴۰ ÷ ۵۰) × ۱۰۰ = <b>۸۰٪</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="واکنش‌دهندهٔ محدودکننده ماده‌ای است که زودتر تمام می‌شود و مقدار محصول را تعیین می‌کند.">
+<div class="qhead"><span class="num">۱۸</span><div class="qtext">واکنش‌دهندهٔ محدودکننده چیست؟</div><span class="type">تعریفی</span></div>
+<textarea placeholder="تعریف..."></textarea><div class="answer">پاسخ: واکنش‌دهنده‌ای است که زودتر از بقیه مصرف می‌شود و مقدار بیشینهٔ محصول را تعیین می‌کند.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="درصد خلوص = (جرم مادهٔ خالص ÷ جرم نمونه) × ۱۰۰ = ۷۵٪">
+<div class="qhead"><span class="num">۱۹</span><div class="qtext">نمونه‌ای ۲۰۰ گرمی شامل ۱۵۰ گرم مادهٔ خالص است. درصد خلوص نمونه را حساب کنید.</div><span class="type">محاسباتی</span></div>
+<textarea placeholder="راه‌حل..."></textarea><div class="answer">درصد خلوص = (۱۵۰ ÷ ۲۰۰) × ۱۰۰ = <b>۷۵٪</b>.</div>
+</div>
+
+<div class="card question" data-section="stoich" data-answer="با افزایش ضریب ماده در معادلهٔ موازنه‌شده، نسبت مولی آن ماده با مواد دیگر مشخص می‌شود؛ ضرایب نسبت تعداد مول‌ها هستند.">
+<div class="qhead"><span class="num">۲۰</span><div class="qtext">ضرایب معادلهٔ شیمیایی موازنه‌شده چه اطلاعاتی دربارهٔ مواد واکنش‌دهنده و فرآورده می‌دهند؟</div><span class="type">مفهومی</span></div>
+<textarea placeholder="پاسخ..."></textarea><div class="answer">پاسخ: ضرایب، نسبت مولی مواد در واکنش را نشان می‌دهند و برای تبدیل مقدار یک ماده به مادهٔ دیگر به کار می‌روند.</div>
+</div>
+
+<h2 class="section-title">بخش سوم: شیمی آلی و نام‌گذاری</h2>
+<div class="card question" data-section="organic" data-answer="گزینهٔ ب؛ آلکان‌ها هیدروکربن‌های سیرشده با پیوندهای یگانه‌اند و فرمول عمومی زنجیری آن‌ها CₙH₂ₙ₊₂ است.">
+<div class="qhead"><span class="num">۲۱</span><div class="qtext">کدام گزینه دربارهٔ آلکان‌های زنجیری درست است؟</div><span class="type">چهارگزینه‌ای</span></div>
+<div class="options">
+<label class="option"><input type="radio" name="q21" value="a"> دارای پیوند دوگانه‌اند</label>
+<label class="option"><input type="radio" name="q21" value="b"> فقط پیوند یگانه دارند</label>
+<label class="option"><input type="radio" name="q21" value="c"> فرمول عمومی آن‌ها CₙH₂ₙ است</label>
+<label class="option"><input type="radio" name="q21" value="d"> هیدروکربن نیستند</label>
+</div><div class="answer">پاسخ: گزینهٔ ب. آلکان‌ها هیدروکربن‌های سیرشده‌اند و در زنجیر باز فرمول عمومی CₙH₂ₙ₊₂ دارند.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="C₅H₁₂">
+<div class="qhead"><span class="num">۲۲</span><div class="qtext">فرمول مولکولی آلکان پنج‌کربنه را بنویسید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="فرمول..."></textarea><div class="answer">پاسخ: با فرمول CₙH₂ₙ₊₂، برای n=5 داریم <b>C₅H₁₂</b>.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="CH₃–CH₂–CH₂–CH₃">
+<div class="qhead"><span class="num">۲۳</span><div class="qtext">فرمول ساختاری فشردهٔ بوتان را بنویسید.</div><span class="type">ساختار</span></div>
+<textarea placeholder="فرمول ساختاری..."></textarea><div class="answer">پاسخ: <b>CH₃–CH₂–CH₂–CH₃</b></div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="آلکن‌ها دست‌کم یک پیوند دوگانهٔ کربن–کربن دارند؛ فرمول عمومی آلکن‌های زنجیری دارای یک پیوند دوگانه CₙH₂ₙ است.">
+<div class="qhead"><span class="num">۲۴</span><div class="qtext">آلکن را تعریف کنید و فرمول عمومی آلکن‌های زنجیری دارای یک پیوند دوگانه را بنویسید.</div><span class="type">تعریفی</span></div>
+<textarea placeholder="پاسخ..."></textarea><div class="answer">پاسخ: آلکن هیدروکربنی است که دست‌کم یک پیوند دوگانهٔ C=C دارد. فرمول عمومی: <b>CₙH₂ₙ</b>.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="C₂H₄">
+<div class="qhead"><span class="num">۲۵</span><div class="qtext">فرمول مولکولی اتن (اتیلن) چیست؟</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="فرمول..."></textarea><div class="answer">پاسخ: <b>C₂H₄</b> یا CH₂=CH₂.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="آلکین‌ها دارای دست‌کم یک پیوند سه‌گانهٔ C≡C هستند؛ فرمول عمومی آلکین زنجیری با یک پیوند سه‌گانه CₙH₂ₙ₋₂ است.">
+<div class="qhead"><span class="num">۲۶</span><div class="qtext">آلکین را تعریف کنید و فرمول عمومی آلکین زنجیری دارای یک پیوند سه‌گانه را بنویسید.</div><span class="type">تعریفی</span></div>
+<textarea placeholder="پاسخ..."></textarea><div class="answer">پاسخ: آلکین هیدروکربنی دارای دست‌کم یک پیوند سه‌گانهٔ کربن–کربن است. فرمول عمومی: <b>CₙH₂ₙ₋₂</b>.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="C₂H₂؛ ساختار آن HC≡CH است.">
+<div class="qhead"><span class="num">۲۷</span><div class="qtext">فرمول مولکولی اتین (استیلن) را بنویسید و پیوند بین دو اتم کربن را مشخص کنید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="پاسخ..."></textarea><div class="answer">پاسخ: <b>C₂H₂</b> و ساختار آن <b>HC≡CH</b> است؛ بین دو کربن پیوند سه‌گانه وجود دارد.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="گروه متیل: –CH₃ ؛ گروه اتیل: –C₂H₅ یا –CH₂CH₃">
+<div class="qhead"><span class="num">۲۸</span><div class="qtext">فرمول گروه‌های جانشین متیل و اتیل را بنویسید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="متیل: ... اتیل: ..."></textarea><div class="answer">پاسخ: متیل <b>–CH₃</b> و اتیل <b>–C₂H₅</b> یا <b>–CH₂CH₃</b>.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="نام ترکیب: ۲-متیل‌بوتان">
+<div class="qhead"><span class="num">۲۹</span><div class="qtext">نام ترکیب زیر را بر اساس قواعد نام‌گذاری آلکان‌ها تعیین کنید: CH₃–CH(CH₃)–CH₂–CH₃</div><span class="type">نام‌گذاری</span></div>
+<textarea placeholder="نام ترکیب..."></textarea><div class="answer">پاسخ: <b>۲-متیل‌بوتان</b>. طولانی‌ترین زنجیر ۴ کربنی است و جانشین متیل شمارهٔ ۲ را دارد.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="نام ترکیب: ۲-متیل‌پنتان">
+<div class="qhead"><span class="num">۳۰</span><div class="qtext">نام ترکیب زیر را بنویسید: CH₃–CH(CH₃)–CH₂–CH₂–CH₃</div><span class="type">نام‌گذاری</span></div>
+<textarea placeholder="نام..."></textarea><div class="answer">پاسخ: <b>۲-متیل‌پنتان</b>. زنجیر اصلی پنج کربن دارد و شماره‌گذاری از سمت نزدیک‌تر به جانشین انجام می‌شود.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="نام ترکیب: بوت-۱-اِن (۱-بوتن)">
+<div class="qhead"><span class="num">۳۱</span><div class="qtext">نام ترکیب CH₂=CH–CH₂–CH₃ را بنویسید.</div><span class="type">نام‌گذاری</span></div>
+<textarea placeholder="نام..."></textarea><div class="answer">پاسخ: <b>بوت-۱-اِن (۱-بوتن)</b>. زنجیر چهار کربنی است و پیوند دوگانه از کربن شمارهٔ ۱ آغاز می‌شود.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="نام ترکیب: پنت-۲-این (۲-پنتاین)">
+<div class="qhead"><span class="num">۳۲</span><div class="qtext">نام ترکیب CH₃–C≡C–CH₂–CH₃ را بنویسید.</div><span class="type">نام‌گذاری</span></div>
+<textarea placeholder="نام..."></textarea><div class="answer">پاسخ: <b>پنت-۲-این (۲-پنتاین)</b>. زنجیر پنج کربنی است و پیوند سه‌گانه از کربن شمارهٔ ۲ شروع می‌شود.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="سیکلوآلکان‌ها ترکیب‌های حلقویِ سیرشده‌اند و فرمول عمومی آن‌ها CₙH₂ₙ است.">
+<div class="qhead"><span class="num">۳۳</span><div class="qtext">سیکلوآلکان چیست و فرمول عمومی آن را بنویسید.</div><span class="type">تعریفی</span></div>
+<textarea placeholder="پاسخ..."></textarea><div class="answer">پاسخ: هیدروکربن سیرشده‌ای است که زنجیر کربنی آن به شکل حلقه بسته شده است. فرمول عمومی: <b>CₙH₂ₙ</b>.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="C₆H₁₂">
+<div class="qhead"><span class="num">۳۴</span><div class="qtext">فرمول مولکولی سیکلوهگزان را بنویسید.</div><span class="type">پاسخ کوتاه</span></div>
+<textarea placeholder="فرمول..."></textarea><div class="answer">پاسخ: برای سیکلوآلکان‌ها CₙH₂ₙ است؛ پس برای n=6، فرمول <b>C₆H₁₂</b> خواهد بود.</div>
+</div>
+
+<div class="card question" data-section="organic" data-answer="ابتدا طولانی‌ترین زنجیر کربنی انتخاب می‌شود؛ سپس از سمتی شماره‌گذاری می‌کنیم که جانشین‌ها کمترین شماره را بگیرند.">
+<div class="qhead"><span class="num">۳۵</span><div class="qtext">دو قاعدهٔ مهم برای انتخاب زنجیر اصلی و شماره‌گذاری آلکان‌های شاخه‌دار را بنویسید.</div><span class="type">تشریحی</span></div>
+<textarea placeholder="دو قاعده..."></textarea><div class="answer">پاسخ: ۱) طولانی‌ترین زنجیر پیوستهٔ کربنی را به‌عنوان زنجیر اصلی انتخاب می‌کنیم. ۲) شماره‌گذاری را از سمتی انجام می‌دهیم که جانشین‌ها کمترین شمارهٔ ممکن را بگیرند.</div>
+</div>
+
+<div class="card">
+<h3 style="color:var(--gold);margin-top:0">پاسخ‌نامه و راهنمای مطالعه</h3>
+<p>برای دیدن پاسخ هر سؤال، روی دکمهٔ «نمایش پاسخ» همان سؤال بزنید. پاسخ سؤال‌های محاسباتی شامل فرمول و مراحل اصلی حل است.</p>
+<p>پس از پاسخ به هر سؤال، روی «ثبت پاسخ» بزنید تا نتیجه همان‌جا نمایش داده شود. سؤال‌های مفهومی و تشریحی برای جلوگیری از قضاوت اشتباه، امکان ارزیابی شخصی دارند.</p>
+</div>
+</main>
+<footer>تهیه‌شده بر اساس مباحث و مثال‌های جزوهٔ PDF ارسالی • نسخهٔ تمرینی قابل استفاده در موبایل و رایانه</footer>
+<script>
+(() => {
+  const root = document.querySelector('main.wrap');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  const questions = [...root.querySelectorAll('.question')];
+  const correct = {q1:'b',q3:'a',q5:'c',q11:'b',q21:'b'};
+  // پاسخ‌های کوتاه با چند شکل نوشتاری رایج پذیرفته می‌شوند.
+  const accepted = {
+    q2:['[Ar] 3d5','Ar 3d5','3d5'], q6:['K>Na>Li','K > Na > Li','K, Na, Li'],
+    q7:['1s2 2s2 2p4','1s² 2s² 2p⁴'], q12:['2','2 mol','۲','۲ مول'],
+    q13:['20','20%','۲۰','۲۰٪'], q14:['CH4+2O2->CO2+2H2O','CH₄+2O₂→CO₂+2H₂O'],
+    q15:['6','6 mol','۶','۶ مول'], q16:['0.5','0.5 mol','۰٫۵','۰/۵'],
+    q17:['80','80%','۸۰','۸۰٪'], q19:['75','75%','۷۵','۷۵٪'],
+    q22:['C5H12','C₅H₁₂'], q23:['CH3-CH2-CH2-CH3','CH₃-CH₂-CH₂-CH₃','CH3CH2CH2CH3'],
+    q25:['C2H4','CH2=CH2','C₂H₄'], q27:['C2H2','HC≡CH','C₂H₂'],
+    q28:['CH3 و C2H5','CH3 C2H5','متیل CH3 اتیل C2H5'],
+    q29:['2-methylbutane','2 methylbutane','۲-متیل‌بوتان','۲ متیل بوتان'],
+    q30:['2-methylpentane','2 methylpentane','۲-متیل‌پنتان','۲ متیل پنتان'],
+    q31:['but-1-ene','1-butene','بوت-۱-ان','۱-بوتن','۱ بوتن'],
+    q32:['pent-2-yne','2-pentyne','پنت-۲-این','۲-پنتاین','۲ پنتاین'],
+    q34:['C6H12','C₆H₁₂']
+  };
+  const manual = new Set(['q4','q8','q9','q10','q18','q20','q24','q26','q33','q35']);
+  const states = new Map();
+  const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+  function norm(v){
+    return String(v||'').toLowerCase().trim().replace(/[۰-۹]/g,d=>String(faDigits.indexOf(d)))
+      .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[₀-₉]/g,d=>String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d)))
+      .replace(/[²]/g,'2').replace(/[⁺]/g,'+').replace(/[−–—]/g,'-')
+      .replace(/[٪]/g,'%').replace(/[٫،]/g,'.').replace(/→/g,'->').replace(/\s+/g,'').replace(/[؛,:]/g,'');
+  }
+  function setState(id,state){states.set(id,state); updateScore();}
+  function updateScore(){
+    const total=questions.length, checked=states.size;
+    const right=[...states.values()].filter(x=>x==='correct').length;
+    const wrong=[...states.values()].filter(x=>x==='wrong').length;
+    const box=document.getElementById('score');
+    box.classList.remove('hidden');
+    box.innerHTML=`<div class="result">نتیجه فعلی: ${right} درست از ${checked} پاسخ ثبت‌شده</div>
+      <div>درست: ${right}　 |　 نادرست: ${wrong}　 |　 بررسی‌نشده: ${total-checked}</div>
+      <div class="progress" role="progressbar" aria-label="درصد پاسخ‌های ثبت‌شده" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${checked}"><span style="width:${checked/total*100}%"></span></div>
+      <small style="color:var(--muted)">این نتیجه روی همین دستگاه و در همین نوبت آزمون محاسبه می‌شود.</small>`;
+  }
+  function feedback(q,msg,kind){
+    const f=q.querySelector('.feedback'); f.textContent=msg; f.className='feedback show '+kind;
+    q.classList.toggle('correct',kind==='good'); q.classList.toggle('incorrect',kind==='bad');
+  }
+  questions.forEach((q,index)=>{
+    const id='q'+(index+1);
+    const actions=document.createElement('div'); actions.className='actions';
+    const check=document.createElement('button'); check.type='button'; check.className='check-btn'; check.textContent='ثبت پاسخ';
+    const show=document.createElement('button'); show.type='button'; show.textContent='نمایش پاسخ‌نامه';
+    const answer=q.querySelector('.answer');
+    show.addEventListener('click',()=>{answer.classList.toggle('show');show.textContent=answer.classList.contains('show')?'مخفی‌کردن پاسخ‌نامه':'نمایش پاسخ‌نامه';});
+    const fb=document.createElement('div');fb.className='feedback';fb.setAttribute('aria-live','polite');
+    check.addEventListener('click',()=>{
+      if(correct[id]){
+        const selected=q.querySelector('input[type="radio"]:checked');
+        if(!selected){feedback(q,'هنوز گزینه‌ای انتخاب نکرده‌ای. ابتدا پاسخ را انتخاب کن.','manual');return;}
+        const ok=selected.value===correct[id];setState(id,ok?'correct':'wrong');
+        feedback(q,ok?'✓ آفرین! پاسخ درست است.':'✕ پاسخ نادرست است. پاسخ درست را از پاسخ‌نامه بررسی کن.',ok?'good':'bad');
+      } else if(manual.has(id)){
+        feedback(q,'این سؤال تشریحی است و بررسی خودکار دقیق ممکن نیست. پاسخ را با پاسخ‌نامه مقایسه کن و نتیجه را ثبت کن.','manual');
+        if(!q.querySelector('.self-actions')){
+          const group=document.createElement('div');group.className='actions self-actions';
+          [['پاسخم درست بود','correct'],['پاسخم نیاز به اصلاح دارد','wrong']].forEach(([label,state])=>{
+            const b=document.createElement('button');b.type='button';b.textContent=label;
+            b.addEventListener('click',()=>{setState(id,state);feedback(q,state==='correct'?'✓ پاسخ را درست ثبت کردی.':'✕ پاسخ را نیازمند اصلاح ثبت کردی.',state==='correct'?'good':'bad');});group.appendChild(b);
+          }); actions.after(group);
+        }
+      } else {
+        const input=q.querySelector('textarea');const value=input?input.value:'';
+        if(!value.trim()){feedback(q,'پاسخت را در کادر بنویس و دوباره ثبت کن.','manual');return;}
+        const n=norm(value);const ok=(accepted[id]||[]).some(a=>n===norm(a));
+        setState(id,ok?'correct':'wrong');
+        feedback(q,ok?'✓ پاسخ درست است.':'✕ پاسخ با جواب معیار یکسان نیست؛ پاسخ‌نامه را بررسی کن. اگر پاسخ هم‌معنی دیگری نوشته‌ای، با پاسخ‌نامه مقایسه‌اش کن.',ok?'good':'bad');
+      }
+    });
+    actions.append(check,show);q.append(actions,fb);
+  });
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    const match=btn.getAttribute('onclick')?.match(/filterSection\('([^']+)'/);if(!match)return;
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+    questions.forEach(q=>q.classList.toggle('hidden',match[1]!=='all'&&q.dataset.section!==match[1]));
+  }));
+  document.querySelectorAll('.toolbar button').forEach(btn=>{
+    if(btn.textContent.includes('نمایش / مخفی'))btn.addEventListener('click',()=>{
+      const answers=[...root.querySelectorAll('.answer')],show=answers.some(a=>!a.classList.contains('show'));
+      answers.forEach(a=>a.classList.toggle('show',show));
+    });
+    if(btn.textContent.includes('شروع دوباره'))btn.addEventListener('click',()=>{
+      root.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+      root.querySelectorAll('textarea').forEach(x=>x.value='');
+      root.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});
+      root.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','incorrect'));
+      root.querySelectorAll('.self-actions').forEach(x=>x.remove());
+      states.clear();document.getElementById('score').classList.add('hidden');
+    });
+  });
+  window.gradeQuiz=updateScore;
+  window.filterSection=()=>{};
+  window.toggleAll=()=>{const answers=[...root.querySelectorAll('.answer')],show=answers.some(a=>!a.classList.contains('show'));answers.forEach(a=>a.classList.toggle('show',show));};
+  window.resetQuiz=()=>{root.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);root.querySelectorAll('textarea').forEach(x=>x.value='');root.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});root.querySelectorAll('.question').forEach(x=>x.classList.remove('correct','incorrect'));root.querySelectorAll('.self-actions').forEach(x=>x.remove());states.clear();document.getElementById('score').classList.add('hidden');};
+})();
+</script>
+</body>
+</html>
